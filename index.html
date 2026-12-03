@@ -1,4 +1,277 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miragem · Skins Brawlhalla</title>
-<style>body{font-family:system-ui;background:#111;color:#eee;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6}a{color:#f90}</style></head><body>
-<h1>Miragem</h1><p>App de skins para Brawlhalla: troque o visual das lendas e armas na sua tela. Teste grátis de 1 dia.</p>
-<p><a href="https://discord.gg/FFzY7Gp7M5">Discord</a> · <a href="https://www.youtube.com/@MiragemBrawlhalla">YouTube</a> · <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos</a></p></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miragem | Skin Changer Brawlhalla</title>
+<meta name="description" content="Miragem: skin changer de Brawlhalla com armas originais novas toda quarta. Skins, armas, KOs, avatares, fundos e sons de qualquer lenda. Teste grátis de 1 dia.">
+<meta property="og:title" content="Miragem | Skin Changer Brawlhalla">
+<meta property="og:description" content="Vista a lenda que quiser. Skins, armas, KOs, avatares, fundos e sons. Pix na hora.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#0D0B0C">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0B0C;--panel:#151213;--card:#1C1718;--line:#2E2427;--txt:#F6E8EA;--mut:#C1BFB5;--faint:#7D7476;--red:#F13030;--org:#EB4511;--pink:#F45B69;--blue:#8EB1C7;--yel:#FFC83D}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:17px/1.55 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.cond{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,56px);margin-bottom:10px}
+.tag{display:inline-block;background:var(--red);color:#fff;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:.08em;padding:4px 10px;text-transform:uppercase;margin-bottom:14px}
+.lead{color:var(--mut);font-size:19px;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:15px 26px;border-radius:4px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:linear-gradient(90deg,var(--red),var(--org));color:#fff;box-shadow:0 10px 30px -10px rgba(241,48,48,.6)}
+.btn-ghost{border:1px solid #ffffff38;color:var(--txt)}
+.btn-ghost:hover{background:#ffffff10}
+section{padding:96px 0}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:20;background:linear-gradient(#0D0B0Cee,#0D0B0C00);transition:background .2s}
+nav.solid{background:#0D0B0Cf2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:400 24px Anton,sans-serif;letter-spacing:.04em}
+.logo img{width:34px}
+.logo b{background:linear-gradient(90deg,var(--red),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+nav .links{display:flex;gap:22px;margin-left:auto;font:600 15px "Barlow Condensed";letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+nav .links a:hover{color:#fff}
+nav .btn{padding:10px 16px;font-size:15px}
+@media(max-width:760px){nav .links{display:none}nav .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;min-height:clamp(620px,100vh,940px);display:flex;align-items:flex-start;padding-top:130px;overflow:hidden}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0D0B0Cf0 0%,#0D0B0Caa 38%,#0D0B0C10 60%,#0D0B0C 100%)}
+.hero h1{font-size:clamp(52px,9vw,118px);max-width:900px}
+.hero h1 span{background:linear-gradient(90deg,var(--red),var(--org));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin:14px 0 30px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+/* números */
+.nums{border-block:1px solid var(--line);background:var(--panel);padding:26px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;text-align:center}
+.nums b{display:block;font:400 clamp(30px,4vw,44px) Anton,sans-serif;color:#fff}
+.nums span{font:600 14px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+@media(max-width:760px){.nums .wrap{grid-template-columns:repeat(2,1fr)}.nums .wrap div:last-child{grid-column:span 2}}
+/* antes e depois */
+.ba{position:relative;max-width:820px;margin:34px auto 0;aspect-ratio:10/7;border:1px solid var(--line);border-radius:6px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .depois{clip-path:inset(0 0 0 50%)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:linear-gradient(var(--red),var(--org));transform:translateX(-50%)}
+.ba .bar:after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:22px;color:#fff;box-shadow:0 6px 20px #0008}
+.ba .lbl{position:absolute;top:14px;font:700 14px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;background:#0D0B0Ccc}
+.ba .l1{left:14px;color:var(--mut)}.ba .l2{right:14px;background:var(--red);color:#fff}
+.center{text-align:center}.center .lead{margin:0 auto}
+/* recursos */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px}
+.card i{font-style:normal;font-size:26px}
+.card h3{font:700 20px "Barlow Condensed";letter-spacing:.04em;text-transform:uppercase;margin:8px 0 2px}
+.card p{color:var(--mut);font-size:15px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px;counter-reset:s}
+.step{position:relative;padding:26px 22px 22px;border-top:3px solid var(--red);background:var(--panel)}
+.step:before{counter-increment:s;content:"0" counter(s);font:400 46px Anton;color:#ffffff14;position:absolute;right:16px;top:8px}
+.step h3{font:700 22px "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em}
+.step p{color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+/* split com lenda */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.split img{max-height:520px;margin:0 auto;filter:drop-shadow(0 20px 30px #000a)}
+.checks{list-style:none;margin-top:20px;display:grid;gap:12px}
+.checks li{padding-left:34px;position:relative;color:var(--mut)}
+.checks li:before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#3BA55D22;color:#3BA55D;display:grid;place-items:center;font-weight:700}
+.checks b{color:var(--txt)}
+@media(max-width:860px){.split{grid-template-columns:1fr}.split img{max-height:360px}}
+/* planos */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 20px;display:flex;flex-direction:column}
+.plan.top{border-color:var(--red);background:linear-gradient(180deg,#2a1215,var(--card));position:relative}
+.plan.top:before{content:"Mais escolhido";position:absolute;top:-12px;left:20px;background:var(--red);color:#fff;font:700 12px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;padding:3px 9px}
+.plan h3{font:700 22px "Barlow Condensed";text-transform:uppercase;letter-spacing:.04em}
+.plan .price{font:400 36px Anton;margin:8px 0 2px}
+.plan .per{color:var(--faint);font-size:14px;min-height:20px}
+.plan p{color:var(--mut);font-size:15px;margin:10px 0 18px;flex:1}
+.plan .btn{justify-content:center;padding:12px}
+.pix{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:20px;color:var(--mut);font-size:15px}
+/* faq */
+.faq{max-width:820px;margin:30px auto 0;display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:6px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 22px;font:700 19px "Barlow Condensed";letter-spacing:.03em;text-transform:uppercase;display:flex;justify-content:space-between;gap:12px}
+.faq summary:after{content:"+";color:var(--red);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"–"}
+.faq p{padding:0 22px 20px;color:var(--mut)}
+/* discord */
+.dc{position:relative;overflow:hidden;background:linear-gradient(120deg,#2a1215,#0D0B0C 60%);border-block:1px solid var(--line)}
+.dc .wrap{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.dc .legs{display:flex;align-items:flex-end;gap:0;height:300px}
+.dc .legs img{height:100%;width:auto;max-width:50%;object-fit:contain;object-position:bottom;margin-left:-40px;filter:drop-shadow(0 16px 24px #000a)}
+@media(max-width:860px){.dc .wrap{grid-template-columns:1fr}.dc .legs{height:200px;justify-content:center}.dc .legs img{margin-left:-10px}}
+footer{padding:40px 0;color:var(--faint);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero video{display:none}}
+@media(max-width:960px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#"><img src="assets/simbolo.png" alt=""><b>MIRAGEM</b></a>
+  <div class="links"><a href="#antes">Antes e depois</a><a href="#armas">Armas novas</a><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></div>
+  <a class="btn btn-red" href="https://discord.gg/bcKR6cdDem" target="_blank" rel="noopener">Entrar no Discord</a>
+</div></nav>
+
+<header class="hero">
+  <img class="poster" src="assets/hero.jpg" alt="">
+  <video autoplay muted loop playsinline poster="assets/hero.jpg"><source src="assets/hero.webm" type="video/webm"><source src="assets/hero.mp4" type="video/mp4"></video>
+  <div class="wrap">
+    <span class="tag">Skin changer de Brawlhalla</span>
+    <h1>Vista a lenda<br><span>que quiser</span></h1>
+    <p class="lead">O trocador de visual mais completo do Brawlhalla. Qualquer lenda, com o visual que você escolher.</p>
+    <div class="cta">
+      <a class="btn btn-red" href="https://eubgbhbopirzurmhzmlz.supabase.co/storage/v1/object/public/miragem/discord/Miragem.zip">Baixar e testar grátis</a>
+      <a class="btn btn-ghost" href="#planos">Ver planos</a>
+    </div>
+  </div>
+</header>
+
+<div class="nums"><div class="wrap">
+  <div><b>70</b><span>lendas</span></div>
+  <div><b>1.083</b><span>skins</span></div>
+  <div><b>2.124</b><span>armas</span></div>
+  <div><b>64</b><span>cores</span></div>
+  <div><b>290+</b><span>skins da comunidade</span></div>
+</div></div>
+
+<section id="antes"><div class="wrap center reveal">
+  <span class="tag">Antes e depois</span>
+  <h2>Uma lenda, qualquer visual</h2>
+  <p class="lead">Arraste para ver a mesma Mirage como vem no jogo e com o Miragem.</p>
+  <div class="ba" id="ba">
+    <img src="assets/antes.jpg" alt="Mirage como vem no jogo">
+    <img class="depois" src="assets/depois.jpg" alt="Mirage com a skin Anúbis na cor preta, trocada pelo Miragem">
+    <div class="bar"></div><span class="lbl l1">No jogo</span><span class="lbl l2">Com o Miragem</span>
+  </div>
+</div></section>
+
+<section id="armas"><div class="wrap center reveal">
+  <span class="tag">Só no Miragem</span>
+  <h2>Armas originais, novas toda quarta</h2>
+  <p class="lead">150 armas desenhadas e animadas para o Miragem, de todos os tipos: espada, martelo, arco, luvas, foice e mais. Uma leva nova chega toda quarta, direto na aba Armas. Elite e Vitalício usam 30 dias antes de todo mundo.</p>
+  <img src="assets/armas-originais.jpg" alt="Leva Folclore Brasileiro: 15 armas originais do Miragem" style="width:100%;border-radius:14px;margin-top:22px" loading="lazy">
+</div></section>
+<section id="recursos" style="background:var(--panel)"><div class="wrap reveal">
+  <span class="tag">Recursos</span>
+  <h2>Troque tudo</h2>
+  <div class="grid">
+    <div class="card"><i>🛡️</i><h3>Skins</h3><p>Qualquer skin em qualquer lenda.</p></div>
+    <div class="card"><i>⚔️</i><h3>Armas</h3><p>As armas que você quiser.</p></div>
+    <div class="card"><i>💥</i><h3>Efeitos de KO</h3><p>O KO do seu jeito.</p></div>
+    <div class="card"><i>✨</i><h3>Efeito de acerto</h3><p>Cada golpe com outro brilho.</p></div>
+    <div class="card"><i>🖼️</i><h3>Avatares</h3><p>Seu avatar, seu estilo.</p></div>
+    <div class="card"><i>🏞️</i><h3>Fundos de mapa</h3><p>Troque o cenário das partidas.</p></div>
+    <div class="card"><i>🔊</i><h3>Sons e locutor</h3><p>Som das armas e voz do locutor.</p></div>
+    <div class="card"><i>🎨</i><h3>Cores e temas</h3><p>64 cores e temas prontos.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split reveal">
+  <div>
+    <span class="tag">Feito com cuidado</span>
+    <h2>Seguro do começo ao fim</h2>
+    <ul class="checks">
+      <li><b>Prévia animada</b> antes de aplicar qualquer troca.</li>
+      <li><b>Cópia de cada original</b>: um clique em Desfazer deixa tudo como era.</li>
+      <li><b>Não mexe na memória do jogo</b> nem nos arquivos que o jogo confere.</li>
+      <li><b>Confere a compatibilidade</b> a cada atualização do Brawlhalla.</li>
+      <li><b>Atualiza sozinho</b> ao abrir.</li>
+    </ul>
+  </div>
+  <img src="assets/teros.png" alt="Teros Príncipe Caído na cor preta">
+</div></section>
+
+<section style="background:var(--panel)"><div class="wrap reveal">
+  <span class="tag">Como funciona</span>
+  <h2>Em 3 passos</h2>
+  <div class="steps">
+    <div class="step"><h3>Escolha o plano</h3><p>Comece pelo teste grátis de 1 dia ou pague por Pix no Discord.</p></div>
+    <div class="step"><h3>Receba na hora</h3><p>Usuário, senha e instalador no seu privado.</p></div>
+    <div class="step"><h3>Jogue</h3><p>Escolha as skins e clique em JOGAR.</p></div>
+  </div>
+</div></section>
+
+<section id="planos"><div class="wrap center reveal">
+  <span class="tag">Planos</span>
+  <h2>Escolha o seu</h2>
+  <p class="lead">Pix na hora pelo Discord. Acesso liberado em segundos.</p>
+  <div class="plans" id="plans"></div>
+  <p class="pix">⚡ Pagamento por Pix · acesso automático · renove quando quiser</p>
+</div></section>
+
+<section id="duvidas" style="background:var(--panel)"><div class="wrap reveal">
+  <div class="center"><span class="tag">Dúvidas</span><h2>Perguntas frequentes</h2></div>
+  <div class="faq">
+    <details><summary>Os outros jogadores veem minha troca?</summary><p>A troca aparece na sua tela, em todas as suas partidas.</p></details>
+    <details><summary>É seguro?</summary><p>O Miragem trabalha só com os arquivos de arte, guarda cópia de cada original e não mexe na memória do jogo. Um clique em Desfazer deixa tudo como era.</p></details>
+    <details><summary>Em que eu jogo?</summary><p>PC com Windows, Brawlhalla pela Steam.</p></details>
+    <details><summary>Como recebo depois de pagar?</summary><p>O bot do Miragem manda no seu privado do Discord o usuário, a senha e o instalador, em segundos.</p></details>
+    <details><summary>O Brawlhalla atualizou. E agora?</summary><p>O Miragem confere sozinho e avisa quando está tudo compatível.</p></details>
+    <details><summary>Tem versão grátis?</summary><p>Tem: teste grátis de 1 dia com tudo liberado. Depois, as skins da Comunidade continuam livres e 1 troca do jogo por vez.</p></details>
+  </div>
+</div></section>
+
+<section class="dc"><div class="wrap reveal">
+  <div>
+    <span class="tag">Comunidade</span>
+    <h2>Entre no Discord</h2>
+    <p class="lead">Compra por Pix, suporte, novidades, notícias do Brawlhalla e sorteios.</p>
+    <div class="cta" style="margin-top:24px"><a class="btn btn-red" href="https://discord.gg/bcKR6cdDem" target="_blank" rel="noopener">Entrar no Discord</a></div>
+  </div>
+  <div class="legs"><img src="assets/mirage.png" alt=""><img src="assets/mordex.png" alt=""></div>
+</div></section>
+
+<footer><div class="wrap">
+  <a class="logo" href="#"><img src="assets/simbolo.png" alt=""><b>MIRAGEM</b></a>
+  <span>Brawlhalla e seus personagens pertencem aos seus donos. · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></span>
+</div></footer>
+
+<script>
+const DISCORD = "https://discord.gg/bcKR6cdDem", ZIP = "https://eubgbhbopirzurmhzmlz.supabase.co/storage/v1/object/public/miragem/discord/Miragem.zip";
+const SB = "https://eubgbhbopirzurmhzmlz.supabase.co", KEY = "sb_publishable_wDGD5FpKZ6PeycNicFSXZg_Lsp8IGgz";
+const reserva = [{id:"gratis",nome:"Teste grátis",preco:0,dias:0,descricao:"1 dia com tudo liberado. Depois, skins da Comunidade livres e 1 troca do jogo por vez."},
+{id:"pro",nome:"Profissional",preco:49.9,dias:30,descricao:"Tudo do Miragem, sem limite: skins, cores, armas, KO, fundos e sons."},
+{id:"elite",nome:"Elite",preco:69.9,dias:30,descricao:"Tudo do Profissional + as armas originais novas 30 dias antes de todo mundo."},
+{id:"vitalicio",nome:"Vitalício",preco:397,dias:0,descricao:"Tudo do Elite, pagamento único, enquanto o Miragem existir."}];
+const brl = v => "R$ " + Number(v).toFixed(2).replace(".", ",");
+function per(p){ if(!+p.preco) return "para sempre"; return {0:"pagamento único",7:"7 dias",30:"por mês",90:"3 meses",365:"1 ano"}[p.dias] ?? p.dias+" dias"; }
+function desenhar(ps){
+  document.getElementById("plans").innerHTML = ps.map(p => `
+    <div class="plan${p.id==="pro"?" top":""}"><h3>${p.nome}</h3>
+      <div class="price">${brl(p.preco)}</div><div class="per">${per(p)}</div>
+      <p>${p.descricao||""}</p>
+      <a class="btn ${p.id==="pro"?"btn-red":"btn-ghost"}" href="${+p.preco?DISCORD:ZIP}" target="_blank" rel="noopener">${+p.preco?"Comprar com Pix":"Testar grátis"}</a></div>`).join("");
+}
+desenhar(reserva);
+fetch(SB + "/rest/v1/rpc/miragem_planos_venda", {method:"POST", headers:{apikey:KEY,"Content-Type":"application/json"}, body:"{}"})
+  .then(r => r.json()).then(d => { if (d && d.planos && d.planos.length) desenhar(d.planos); }).catch(() => {});
+// antes e depois
+const ba = document.getElementById("ba"), dep = ba.querySelector(".depois"), bar = ba.querySelector(".bar");
+function mover(x){ const r = ba.getBoundingClientRect(); const p = Math.max(0, Math.min(100, (x - r.left) / r.width * 100)); dep.style.clipPath = `inset(0 0 0 ${p}%)`; bar.style.left = p + "%"; }
+let arrastando = false;
+ba.addEventListener("pointerdown", e => { arrastando = true; ba.setPointerCapture(e.pointerId); mover(e.clientX); });
+ba.addEventListener("pointermove", e => { if (arrastando) mover(e.clientX); });
+ba.addEventListener("pointerup", () => arrastando = false);
+// nav e animação de entrada
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), {passive:true});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
