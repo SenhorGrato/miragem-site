@@ -88,7 +88,7 @@ nav .btn{padding:10px 16px;font-size:15px}
 .checks b{color:var(--txt)}
 @media(max-width:860px){.split{grid-template-columns:1fr}.split img{max-height:360px}}
 /* planos */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:34px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 20px;display:flex;flex-direction:column}
 .plan.top{border-color:var(--red);background:linear-gradient(180deg,#2a1215,var(--card));position:relative}
 .plan.top:before{content:"Mais escolhido";position:absolute;top:-12px;left:20px;background:var(--red);color:#fff;font:700 12px "Barlow Condensed";letter-spacing:.08em;text-transform:uppercase;padding:3px 9px}
@@ -116,7 +116,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.hero video{display:none}}
-@media(max-width:960px){.plans{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1080px){.plans{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.plans{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.plans{grid-template-columns:1fr}}
 </style>
 </head>
@@ -135,7 +136,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
     <h1>Vista a lenda<br><span>que quiser</span></h1>
     <p class="lead">O trocador de visual mais completo do Brawlhalla. Qualquer lenda, com o visual que você escolher.</p>
     <div class="cta">
-      <a class="btn btn-red" href="https://eubgbhbopirzurmhzmlz.supabase.co/storage/v1/object/public/miragem/discord/Miragem.zip">Baixar e testar grátis</a>
+      <a class="btn btn-red" href="https://github.com/SenhorGrato/miragem-downloads/releases/latest/download/Miragem.zip">Baixar e testar grátis</a>
       <a class="btn btn-ghost" href="#planos">Ver planos</a>
     </div>
   </div>
@@ -242,9 +243,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 </div></footer>
 
 <script>
-const DISCORD = "https://discord.gg/bcKR6cdDem", ZIP = "https://eubgbhbopirzurmhzmlz.supabase.co/storage/v1/object/public/miragem/discord/Miragem.zip";
+const DISCORD = "https://discord.gg/bcKR6cdDem", ZIP = "https://github.com/SenhorGrato/miragem-downloads/releases/latest/download/Miragem.zip";
 const SB = "https://eubgbhbopirzurmhzmlz.supabase.co", KEY = "sb_publishable_wDGD5FpKZ6PeycNicFSXZg_Lsp8IGgz";
 const reserva = [{id:"gratis",nome:"Teste grátis",preco:0,dias:0,descricao:"1 dia com tudo liberado. Depois, skins da Comunidade livres e 1 troca do jogo por vez."},
+{id:"pro_semanal",nome:"Semanal",preco:12.9,dias:7,descricao:"Tudo do Miragem por 7 dias. Sem renovação automática."},
 {id:"pro",nome:"Profissional",preco:49.9,dias:30,descricao:"Tudo do Miragem, sem limite: skins, cores, armas, KO, fundos e sons."},
 {id:"elite",nome:"Elite",preco:69.9,dias:30,descricao:"Tudo do Profissional + as armas originais novas 30 dias antes de todo mundo."},
 {id:"vitalicio",nome:"Vitalício",preco:397,dias:0,descricao:"Tudo do Elite, pagamento único, enquanto o Miragem existir."}];
